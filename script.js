@@ -76,8 +76,30 @@ function setupStartButton() {
 
   document.getElementById('desktop').addEventListener('click', () => {
     document.querySelectorAll('.desktop-icon').forEach(i => i.classList.remove('selected'));
+
+  const list = document.getElementById('start-list');
+
+  const saveBtn = document.createElement('button');
+  saveBtn.className = 'start-item';
+  saveBtn.textContent = '💾 Save Game';
+  saveBtn.addEventListener('click', () => {
+    saveGame();
+    notify('Progress saved.');
+    hideStartMenu();
   });
-}
+
+  const offBtn = document.createElement('button');
+  offBtn.className = 'start-item';
+  offBtn.textContent = '⏻ Shut Down';
+  offBtn.addEventListener('click', () => {
+    hideStartMenu();
+    shutDown();
+  });
+
+  list.appendChild(saveBtn);
+  list.appendChild(offBtn);
+    });
+  }
 
 function startClock() {
   const clock = document.getElementById('clock');

@@ -362,3 +362,120 @@ html,body{
   gap: 6px;
   align-items: center;
 }
+
+/* ---------- PASSWORD DIALOG ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.3);
+}
+.modal-overlay .modal {
+  position: relative;
+  width: 320px;
+  height: auto;
+}
+.modal-input {
+  width: 100%;
+  margin: 6px 0;
+}
+.modal-error {
+  color: #c00;
+  min-height: 1em;
+  margin: 4px 0;
+}
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+/* ---------- CRT SCANLINES ---------- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99999;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.12) 3px
+  );
+}
+
+/* ---------- CORRUPTION STAGES ---------- */
+body[data-stage="2"] #desktop {
+  animation: flicker 5s infinite;
+}
+
+body[data-stage="3"] #desktop {
+  background-image: url('assets/wallpapers/corrupted.jpg');
+}
+
+body.glitch #desktop {
+  animation: shake 0.3s;
+}
+
+@keyframes flicker {
+  0%, 92%, 100% { opacity: 1; }
+  93% { opacity: 0.8; }
+  94% { opacity: 1; }
+}
+
+@keyframes shake {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-4px, 1px); }
+  50%  { transform: translate(4px, -1px); }
+  75%  { transform: translate(-2px, 2px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ---------- TOAST NOTIFICATIONS ---------- */
+.toast {
+  position: fixed;
+  right: 10px;
+  bottom: 36px;
+  z-index: 9000;
+  background: #c0c0c0;
+  padding: 10px 14px;
+  border: 2px solid;
+  border-color: #fff #000 #000 #fff;
+  box-shadow: 2px 2px #000;
+  max-width: 280px;
+}
+
+/* ---------- BOOT & SHUTDOWN SCREENS ---------- */
+#boot {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  color: #33ff66;
+  font-family: 'VT323', monospace;
+  font-size: 24px;
+  padding: 30px;
+  z-index: 30000;
+  cursor: pointer;
+}
+#boot-text {
+  margin: 0;
+  font: inherit;
+  white-space: pre-wrap;
+}
+
+.off-screen {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 30px;
+  background: #000;
+  color: #33ff66;
+  font-family: 'VT323', monospace;
+  font-size: 24px;
+  white-space: pre-wrap;
+  cursor: pointer;
+}
