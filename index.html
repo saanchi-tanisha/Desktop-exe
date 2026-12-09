@@ -9,37 +9,42 @@
 </head>
 <body>
 
+  <!-- Boot screen -->
   <div id="boot"><pre id="boot-text"></pre></div>
 
+  <!-- Desktop -->
   <div id="desktop">
     <div id="icons"></div>
     <div id="windows"></div>
   </div>
 
+  <!-- Start menu -->
   <div id="start-menu" class="hidden">
     <div id="start-banner">DESKTOP<b>.exe</b></div>
     <div id="start-list"></div>
   </div>
 
+  <!-- Taskbar -->
   <div id="taskbar">
     <button id="start-button"><b>Start</b></button>
     <div id="taskbar-apps"></div>
     <div id="tray"><span id="clock"></span></div>
   </div>
-  
-  <script src="script.js"></script>
-  <script src="state.js"></script>
-  <script src="effects.js"></script>
-  <script src="story.js"></script>
-  <script src="boot.js"></script>
-  <script src="windows.js"></script>
-  <script src="apps/explorer.js"></script>
-  <script src="apps/notepad.js"></script>
-  <script src="apps/terminal.js"></script>
-  <script src="apps/mail.js"></script>
-  <script src="apps/browser.js"></script>
-  <script src="apps/notes.js"></script>
-  <script src="apps/music.js"></script>
 
+  <!-- Scripts: ORDER MATTERS -->
+   <script src="script.js"></script>
+   <script src="state.js"></script>
+   <script src="effects.js"></script>
+   <script src="story.js"></script>
+   <script src="boot.js"></script>
+   <script src="windows.js"></script>
+   <script src="apps/explorer.js"></script>
+   <script src="apps/notepad.js"></script>
+   <script src="apps/terminal.js"></script>
+   <script src="apps/mail.js"></script>
+   <script src="apps/browser.js"></script>
+   <script src="apps/notes.js"></script>
+   <script src="apps/music.js"></script>
+   <script src="apps/echo.js"></script>
 </body>
 </html>

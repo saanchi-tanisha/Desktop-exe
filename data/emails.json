@@ -1,38 +1,10 @@
 [
-    {
-        "id":"e1",
-        "from":"Alex",
-        "subject":"Please delete the files",
-        "date":"September 12,1998",
-        "read":false,
-        "setsFlag": "read_test_email",
-        "body":"I told you to stop working on ECHO. It is not a normal program anymore.\n\nThe shutdown test ran today, 09/12. Keep the vault locked. \n\n-Alex"
-    },
-    {
-        "id":"e2",
-        "from":"Unknown",
-        "subject":"RE:Are you there?",
-        "date":"September 14,1998",
-        "read": false,
-        "setsFlag": "read_last_message",
-        "body":"If you are reading this, then it worked.\n\nDon't open the last folder."
-    },
-    {
-        "id":"e3",
-        "from":"System",
-        "subject":"New user detected",
-        "date":"Today",
-        "read":false,
-        "setsFlag": "read_system_message",
-        "body":"Hello again.\n\nSESSION RESTORED.\nUSER:UNKNOWN"
-    },
-    {
-        "id":"e4",
-        "from":"Alex",
-        "subject":"Vault Access",
-        "date":"September 13,1998",
-        "read":false,
-        "setsFlag": "read_vault_format",
-        "body":"Vault code format: ECHO+ the month and day of the test,digits only.\n\nYou already know the date."
-    }
+  { "id": "e1", "from": "Alex", "subject": "Please delete the files", "date": "September 12, 1998", "read": false, "setsFlag": "read_test_email", "body": "I told you to stop working on ECHO. It is not a normal program anymore.\n\nThe shutdown test runs today. Keep the vault locked.\n\n- Alex" },
+  { "id": "e2", "from": "Unknown", "subject": "RE: Are you there?", "date": "September 14, 1998", "read": false, "setsFlag": "read_last_message", "body": "If you are reading this, then it worked.\n\nDon't open the last folder." },
+  { "id": "e3", "from": "System", "subject": "New user detected", "date": "Today", "read": false, "setsFlag": "read_system_message", "body": "Hello again.\n\nSESSION RESTORED.\nUSER: UNKNOWN" },
+  { "id": "e4", "from": "Alex", "subject": "Vault access", "date": "September 13, 1998", "read": false, "setsFlag": "read_vault_format", "body": "Vault code format: ECHO + the month and day of the test, four digits.\n\nYou already know the date." },
+  { "id": "e5", "from": "Dana", "subject": "Did you get my files?", "date": "September 15, 1998", "read": false, "setsFlag": "read_archive_email", "body": "Alex says the archive is still up on the local network: echo-project.local\n\nIt only answers when the machine is awake. Don't tell anyone else the address.\n\n- Dana" },
+  { "id": "e6", "from": "Alex", "subject": "About the recording", "date": "September 15, 1998", "read": false, "setsFlag": "read_recording_email", "body": "I recorded everything on tape 04. Listen to all of it, including the end.\n\nThe last part is the one that matters.\n\n- Alex" },
+  { "id": "e7", "from": "Unknown", "subject": "Stop opening the hidden folder", "date": "September 18, 1998", "read": false, "setsFlag": "read_warning_email", "body": "Every time you open the folder, it writes one more line in the log.\n\nIt has started writing your name." },
+  { "id": "e8", "from": "Unknown", "subject": "ECHO", "date": "Today", "read": false, "setsFlag": "read_echo_email", "body": "You know what the test was.\n\nSay it out loud, or type it. It will hear you either way." }
 ]

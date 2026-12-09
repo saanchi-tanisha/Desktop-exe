@@ -1,3 +1,7 @@
+// ============================================================
+// apps/music.js: audio player for story recordings
+// ============================================================
+
 registerApp('music', {
   title: 'Music Player',
   width: 360,
@@ -6,7 +10,7 @@ registerApp('music', {
   render(body) {
     body.innerHTML = `
       <div class="music">
-        <div class="music-track">recording_04.wav</div>
+        <div class="music-track">recording_04.mp3</div>
         <div class="music-controls">
           <button class="mu-play">Play</button>
           <button class="mu-stop">Stop</button>
@@ -22,12 +26,21 @@ registerApp('music', {
       status.textContent = 'Missing file: sounds/recording_04.mp3';
     });
 
-    body.querySelector('.mu-play').addEventListener('click', () => {
-      audio.play().catch(() => { status.textContent = 'Could not play audio.'; });
+    audio.addEventListener('ended', () => {
+      status.textContent = 'Recording finished.';
+      setFlag('heard_recording');
     });
+
+    body.querySelector('.mu-play').addEventListener('click', () => {
+      audio.play()
+        .then(() => { status.textContent = 'Playing...'; })
+        .catch(() => { status.textContent = 'Could not play audio.'; });
+    });
+
     body.querySelector('.mu-stop').addEventListener('click', () => {
       audio.pause();
       audio.currentTime = 0;
+      status.textContent = 'Stopped.';
     });
   },
 

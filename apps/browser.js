@@ -27,15 +27,17 @@ registerApp('browser', {
       const url = urlInput.value.trim().toLowerCase().replace(/^https?:\/\//, '');
       const site = sites.find(s => s.url === url);
 
-      let html;
       if (!site) {
-        html = '<h2>THIS WEBSITE IS NO LONGER AVAILABLE.</h2>';
-      } else if (site.revealFlag && hasFlag(site.revealFlag)) {
-        html = site.revealedHtml;
-      } else {
-        html = site.html;
+        page.innerHTML = '<h2>THIS WEBSITE IS NO LONGER AVAILABLE.</h2>';
+        return;
       }
-      page.innerHTML = html;
+
+      if (site.revealFlag && hasFlag(site.revealFlag)) {
+        page.innerHTML = site.revealedHtml;
+        if (site.setsFlag) setFlag(site.setsFlag);
+      } else {
+        page.innerHTML = site.html;
+      }
     }
 
     body.querySelector('.br-go').addEventListener('click', go);

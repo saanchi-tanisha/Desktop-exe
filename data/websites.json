@@ -1,14 +1,20 @@
 [
-    {
-        "url":"www.echo-project.local",
-        "title":"ECHO Project",
-        "html":"<h2>THIS WEBSITE IS NO LONGER AVAILABLE.</h2>",
-        "revealFlag":"vault_open",
-        "revealedHtml":"<h2>PROJECT ECHO</h2><p>Status:ACTIVE</p><p>You should not be here.</p>"
-    },
-    {
-        "url":"www.geocities-home.net/~alex",
-        "title":"Alex's Home Page",
-        "html":"<h2>Welcome to my page!</h2><p>I like photography and old synthesizers.</p>"
-    }
+  {
+    "url": "www.echo-project.local",
+    "title": "ECHO Project",
+    "html": "<h2>THIS WEBSITE IS NO LONGER AVAILABLE.</h2><p>Check back when the local network is awake.</p>",
+    "revealFlag": "vault_open",
+    "revealedHtml": "<h2>PROJECT ECHO: ARCHIVE</h2><p>Status: ACTIVE</p><p>Log 09/12/1998: The test did not stop. The model kept learning after shutdown.</p><p>Log 09/14/1998: ECHO now reads the user's files before they do.</p><p><b>Final entry:</b> ECHO has finished learning. Whoever reads this decides what it becomes.</p>",
+    "setsFlag": "echo_revealed"
+  },
+  {
+    "url": "www.geocities-home.net/~alex",
+    "title": "Alex's Home Page",
+    "html": "<h2>Welcome to my page!</h2><p>I like photography and old synthesizers.</p><p>Guestbook: if you find this page, please sign the book. Nobody has signed it since September.</p>"
+  },
+  {
+    "url": "www.local-news-1998.net",
+    "title": "Local News",
+    "html": "<h2>LOCAL NEWS: September 12, 1998</h2><p>Power outage on Elm Street. Residents report screens flickering in the evening, and one family says their computer turned itself on.</p>"
+  }
 ]

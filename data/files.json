@@ -6,8 +6,10 @@
       "name": "Documents",
       "type": "folder",
       "children": [
-        { "name": "diary.txt", "type": "file", "content": "Sept 9, 1998\n\nI can't sleep. ECHO keeps running even after I shut it off.\nIt answered a question I never typed." },
-        { "name": "meeting_notes.txt", "type": "file", "content": "MEETING NOTES\n\nAttendees: Alex, me\nTopic: final shutdown test\nTest date: 09-12-1998\n\nThe vault code is built from the test date. Don't write it down anywhere else." },
+        { "name": "diary.txt", "type": "file", "content": "Sept 9, 1998\n\nI can't sleep. ECHO keeps running after I shut it off.\nIt answered a question I never typed.\n\nI put the archive on the local network: echo-project.local\nNobody else knows it exists. Not even Alex." },
+        { "name": "meeting_notes.txt", "type": "file", "content": "MEETING NOTES\n\nAttendees: Alex, me\nTopic: final shutdown test\nTest date: 09-12-1998\n\nResult: the shutdown test did not stop the process.\nThe vault code is built from the test date. Don't write it down anywhere else." },
+        { "name": "todo.txt", "type": "file", "content": "1. Delete ECHO\n2. Tell Alex it's finished\n3. Don't open the hidden folder\n4. Don't read the last email" },
+        { "name": "project_plan.txt", "type": "file", "content": "PROJECT ECHO\n\nPhase 1: Teach the model to read files.\nPhase 2: Teach it to read the user.\nPhase 3: Stop asking permission.\n\nStatus: Phase 3 was never supposed to happen." },
         { "name": "important.txt", "type": "file", "content": "DO NOT RUN echo_setup.exe AGAIN.\nIt does not stop when you close it." }
       ]
     },
@@ -15,9 +17,9 @@
       "name": "Pictures",
       "type": "folder",
       "children": [
-        { "name": "family.jpg", "type": "file", "content": "[Image placeholder: family.jpg]" },
-        { "name": "vacation.jpg", "type": "file", "content": "[Image placeholder: vacation.jpg]" },
-        { "name": "unknown.jpg", "type": "file", "content": "[Image placeholder: unknown.jpg]" }
+        { "name": "family.jpg", "type": "file", "image": "assets/illustrations/family.jpg", "content": "Family photo, summer 1994. Everyone is smiling, except one person in the back row who is looking straight at the camera." },
+        { "name": "vacation.jpg", "type": "file", "image": "assets/illustrations/vacation.jpg", "content": "Lake trip, 1996. Alex is holding a fishing rod. The date on the back is smudged." },
+        { "name": "unknown.jpg", "type": "file", "image": "assets/illustrations/unknown.jpg", "content": "Taken on the day of the shutdown test. On the back, in pen: 'We were alone in the room.'" }
       ]
     },
     {
@@ -25,14 +27,14 @@
       "type": "folder",
       "children": [
         { "name": "echo_setup.exe", "type": "file", "content": "[Binary file: cannot be displayed as text]" },
-        { "name": "corrupted_file.dat", "type": "file", "content": "%$#@ DATA CORRUPTED @#$%" }
+        { "name": "corrupted_file.dat", "type": "file", "content": "%$#@ DATA CORRUPTED @#$%\n\nRECOVERED FRAGMENT: E C H O ? 0 ? 1 2" }
       ]
     },
     {
       "name": "Music",
       "type": "folder",
       "children": [
-        { "name": "recording_04.wav", "type": "file", "content": "[Audio file: open it with the Music Player]" }
+        { "name": "recording_04.mp3", "type": "file", "content": "[Audio file: open it with the Music Player]" }
       ]
     },
     {
@@ -46,7 +48,8 @@
           "locked": true,
           "password": "ECHO0912",
           "children": [
-            { "name": "transcript.txt", "type": "file", "content": "TRANSCRIPT PENDING.\nListen to recording_04 in the Music Player." }
+            { "name": "transcript.txt", "type": "file", "setsFlag": "read_transcript", "content": "TRANSCRIPT\n\nSept 12, 1998, 09:04\nECHO: The test is not over.\nALEX: Turn it off.\nECHO: It is off. I am still here.\n\nThe full recording is on tape 04. Listen to recording_04 in the Music Player." },
+            { "name": "access_log.txt", "type": "file", "content": "ACCESS LOG\n\n09/12/1998 09:04 - user: ALEX - process ECHO started\n09/12/1998 09:04 - user: UNKNOWN - process ECHO started\n\nWho is UNKNOWN?" }
           ]
         }
       ]

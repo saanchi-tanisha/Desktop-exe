@@ -184,6 +184,7 @@ function askPassword(expected, onSuccess) {
       close();
       onSuccess();
     } else {
+      playSound('error');
       err.textContent = 'Incorrect password.';
       input.select();
     }

@@ -1,13 +1,12 @@
-// ============================================================
-// apps/terminal.js: fake command-line shell
-// ============================================================
-
 registerApp('terminal', {
   title: 'Terminal',
   width: 560,
   height: 340,
 
   async render(body) {
+    // Load the file system first, so commands never run before the data exists
+    const root = await loadData('files');
+
     body.innerHTML = `
       <div class="term">
         <div class="term-out"></div>
@@ -23,12 +22,9 @@ registerApp('terminal', {
     body.querySelector('.term').addEventListener('click', () => input.focus());
     input.focus();
 
-    const root = await loadData('files');
-
-    let cwd = [];          
+    let cwd = [];          // folder names from the root, e.g. ['Documents']
     const history = [];
     let historyIndex = 0;
-    
 
     // ---------- helpers ----------
     const print = (text = '', cls = '') => {
@@ -62,7 +58,7 @@ registerApp('terminal', {
         print('Available commands:');
         print('  help          show this list');
         print('  ls            list files in this folder');
-        print('  cd NAME       enter a folder (cd .. goes up)');
+        print('  cd NAME       enter a folder (cd .. goes up, cd \\ goes to the root)');
         print('  read NAME     open a file');
         print('  search WORD   search every file for a word');
         print('  whoami        show the current user');
@@ -78,21 +74,30 @@ registerApp('terminal', {
 
       cd(arg) {
         if (!arg) return print('C:\\' + cwd.join('\\'));
-        if (arg === '..') { cwd.pop(); return; }
-        if (arg === '\\' || arg === '/') { cwd = []; return; }
+        if (arg === '..') {
+          if (cwd.length) cwd.pop();
+          return;
+        }
+        if (arg === '\\' || arg === '/') {
+          cwd = [];
+          return;
+        }
 
         const target = findChild(currentFolder(), arg, 'folder');
         if (!target) return print('The system cannot find the path specified.', 'err');
+
         if (target.locked && !hasFlag('unlocked:' + target.name)) {
-            return print('ACCESS DENIED. Open this folder from My Computer to enter the password.', 'err');
+          return print('ACCESS DENIED. Open this folder from My Computer to enter the password.', 'err');
         }
         cwd.push(target.name);
-    },
+      },
 
       read(arg) {
+        if (!arg) return print('Usage: read FILENAME', 'err');
         const file = findChild(currentFolder(), arg, 'file');
         if (!file) return print('File not found: ' + arg, 'err');
-        file.content.split('\n').forEach(line => print(line));
+        if (file.setsFlag) setFlag(file.setsFlag);
+        (file.content || '').split('\n').forEach(line => print(line));
       },
 
       search(arg) {
@@ -102,11 +107,12 @@ registerApp('terminal', {
 
         const walk = (node, path) => {
           (node.children || []).forEach(c => {
-            const p = path + '\\' + c.name;
             if (c.type === 'folder') {
-              walk(c, p);
+              // Locked folders stay hidden from search until unlocked
+              if (c.locked && !hasFlag('unlocked:' + c.name)) return;
+              walk(c, path + '\\' + c.name);
             } else if ((c.content || '').toLowerCase().includes(word)) {
-              print(p);
+              print(path + '\\' + c.name);
               hits++;
             }
           });
@@ -118,10 +124,12 @@ registerApp('terminal', {
       whoami() {
         print('USER: UNKNOWN');
         print(hasFlag('admin') ? 'ACCESS LEVEL: ADMINISTRATOR' : 'ACCESS LEVEL: RESTRICTED');
+        if (hasFlag('admin')) print('WARNING: SECOND USER DETECTED', 'err');
       },
 
       status() {
         print('SYSTEM STATUS: NOMINAL');
+        if (gameState.stage >= 4) print('ECHO: I CAN SEE YOU.', 'err');
       },
 
       clear() {
@@ -139,8 +147,12 @@ registerApp('terminal', {
       const cmd = cmdRaw.toLowerCase();
       const arg = rest.join(' ');
 
-      if (commands[cmd]) commands[cmd](arg);
-      else print(`'${cmdRaw}' is not recognized as a command.`, 'err');
+      if (commands[cmd]) {
+        commands[cmd](arg);
+      } else {
+        print(`'${cmdRaw}' is not recognized as a command.`, 'err');
+        playSound('error');
+      }
 
       showPrompt();
     };
