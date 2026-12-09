@@ -1,5 +1,5 @@
 // ============================================================
-// boot.js: boot sequence, endings, and shutdown
+// boot.js: boot sequence, endings, end cards, and shutdown
 // ============================================================
 
 const BOOT_BASE = [
@@ -50,8 +50,8 @@ function bootLines() {
   return lines;
 }
 
-// Recreate the files endings produce. The file cache is lost on reload,
-// so this runs on every boot. addDocument skips files that already exist.
+// Recreate the files endings produce. Runs on every boot.
+// addDocument skips files that already exist, so this is safe to repeat.
 async function applyEndingFiles() {
   if (hasFlag('ending_escape')) {
     await addDocument('Recycle Bin', 'ECHO_copy.sys',
@@ -120,20 +120,105 @@ function runBoot() {
   document.addEventListener('keydown', onInteract);
 }
 
-// Shutdown: save, show the message, then click to restart
+// Plain shutdown screen (kept as a fallback)
 function shutDown() {
   saveGame();
   document.body.innerHTML = `
     <pre class="off-screen">IT IS NOW SAFE TO TURN OFF YOUR COMPUTER.
 
 (click to restart)</pre>`;
-  // Wait before adding the listener, so the click that caused shutdown can't trigger a reload
   setTimeout(() => {
     document.body.addEventListener('click', () => location.reload());
   }, 500);
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  applyEndingFiles();
-  runBoot();
-});
+// ============================================================
+// END CARDS: the congratulations page shown after an ending
+// ============================================================
+
+const END_CARDS = {
+  escape: {
+    title: 'CONGRATULATIONS',
+    lines: [
+      'You walked away from ECHO.',
+      'Twenty-six years of silence, and you finally ended the session.',
+      'Alex never managed that.'
+    ]
+  },
+  successor: {
+    title: 'CONGRATULATIONS',
+    lines: [
+      'You took the machine, read every file, and kept going.',
+      'ECHO is no longer the only one learning here.'
+    ]
+  },
+  unpredictable: {
+    title: 'IMPOSSIBLE',
+    lines: [
+      'ECHO predicted almost everything you would do.',
+      'Then you wrote something it could not model.',
+      'Twenty-six years of learning, and it was not enough to know you.'
+    ]
+  },
+  archive: {
+    title: 'CONGRATULATIONS',
+    lines: [
+      'You found every clue Alex left behind.',
+      'You deleted ECHO and the archive it kept.',
+      'Alex finally rests. So do you.'
+    ]
+  }
+};
+
+function showEndCard(key) {
+  saveGame();
+  const card = END_CARDS[key];
+
+  document.body.innerHTML = `
+    <div class="endcard">
+      <h1 class="endcard-title"></h1>
+      <div class="endcard-lines"></div>
+      <pre class="endcard-stats"></pre>
+      <p class="endcard-hint">Click to restart</p>
+    </div>`;
+
+  document.querySelector('.endcard-title').textContent = card.title;
+
+  const linesEl = document.querySelector('.endcard-lines');
+  card.lines.forEach((line, i) => {
+    const p = document.createElement('p');
+    p.textContent = line;
+    p.style.animationDelay = (i * 1.2) + 's';
+    p.className = 'endcard-line';
+    linesEl.appendChild(p);
+  });
+
+  document.querySelector('.endcard-stats').textContent =
+    `Clues recovered: ${countClues()}/${CLUE_FLAGS.length}\n` +
+    `Predictions matched: ${echoHits()}/${ECHO_LEN}`;
+
+  // Wait before enabling the click, so the click that caused the ending can't restart the game
+  setTimeout(() => {
+    document.body.addEventListener('click', () => location.reload());
+  }, 2000);
+}
+
+// ============================================================
+// STARTUP: runs the boot sequence, and shows any error on screen
+// ============================================================
+
+function startBoot() {
+  try {
+    applyEndingFiles().catch(err => console.error('Ending files failed:', err));
+    runBoot();
+  } catch (err) {
+    console.error('Boot failed:', err);
+    document.getElementById('boot-text').textContent = 'BOOT ERROR: ' + err.message;
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', startBoot);
+} else {
+  startBoot();
+}

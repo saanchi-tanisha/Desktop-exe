@@ -28,3 +28,10 @@ function loadGame(){
     }
 }
 
+// Wipe all progress and start a new game
+function resetGame() {
+  localStorage.removeItem(SAVE_KEY);
+  localStorage.removeItem('desktop-exe-name');
+  localStorage.removeItem('desktop-exe-final');
+  location.reload();
+}

@@ -11,10 +11,23 @@ function playSound(name) {
 }
 
 function notify(message) {
+  let stack = document.getElementById('toast-stack');
+  if (!stack) {
+    stack = document.createElement('div');
+    stack.id = 'toast-stack';
+    document.body.appendChild(stack);
+  }
+
+  // Keep at most 4 toasts so they never cover the whole screen
+  while (stack.children.length >= 4) {
+    stack.firstElementChild.remove();
+  }
+
   const box = document.createElement('div');
   box.className = 'toast';
   box.textContent = message;
-  document.body.appendChild(box);
+  stack.appendChild(box);
+
   playSound('notification');
   setTimeout(() => box.remove(), 4000);
 }
