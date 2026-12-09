@@ -181,3 +181,92 @@ html,body{
     flex-direction: column;
     overflow:hidden;
 }
+
+.mail {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.mail-list {
+  width: 210px;
+  overflow: auto;
+  background: #fff;
+  border-right: 1px solid #808080;
+}
+.mail-row {
+  padding: 4px 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: default;
+}
+.mail-row.unread { font-weight: bold; }
+.mail-row.open {
+  background: #000080;
+  color: #fff;
+}
+.mail-view {
+  flex: 1;
+  overflow: auto;
+  padding: 8px;
+  background: #fff;
+}
+.mail-meta {
+  white-space: pre-line;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+.mail-body {
+  white-space: pre-wrap;
+}
+
+.browser {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.br-bar {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 4px;
+  border-bottom: 1px solid #808080;
+}
+.br-url { flex: 1; }
+.br-page {
+  flex: 1;
+  overflow: auto;
+  padding: 12px;
+  background: #fff;
+  font-family: Georgia, serif;
+}
+
+.notes-area {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  resize: none;
+  font-family: Consolas, monospace;
+}
+
+.music {
+  flex: 1;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.music-track {
+  background: #000;
+  color: #33ff66;
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  padding: 6px;
+}
+.music-controls {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}

@@ -1,0 +1,14 @@
+[
+    {
+        "url":"www.echo-project.local",
+        "title":"ECHO Project",
+        "html":"<h2>THIS WEBSITE IS NO LONGER AVAILABLE.</h2>",
+        "revealFlag":"vault_open",
+        "revealedHtml":"<h2>PROJECT ECHO</h2><p>Status:ACTIVE</p><p>You should not be here.</p>"
+    },
+    {
+        "url":"www.geocities-home.net/~alex",
+        "title":"Alex's Home Page",
+        "html":"<h2>Welcome to my page!</h2><p>I like photography and old synthesizers.</p>"
+    }
+]

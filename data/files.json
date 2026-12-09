@@ -1,0 +1,34 @@
+[
+    {
+        "id":"e1",
+        "from":"Alex",
+        "subject":"Please delete the files",
+        "date":"September 12,1998",
+        "read":false,
+        "body":"I told you to stop working on ECHO. It is not a normal program anymore.\n\nThe shutdown test ran today, 09/12. Keep the vault locked. \n\n-Alex"
+    },
+    {
+        "id":"e2",
+        "from":"Unknown",
+        "subject":"RE:Are you there?",
+        "date":"September 14,1998",
+        "read": false,
+        "body":"If you are reading this, then it worked.\n\nDon't open the last folder."
+    },
+    {
+        "id":"e3",
+        "from":"System",
+        "subject":"New user detected",
+        "date":"Today",
+        "read":false,
+        "body":"Hello again.\n\nSESSION RESTORED.\nUSER:UNKNOWN"
+    },
+    {
+        "id":"e4",
+        "from":"Alex",
+        "subject":"Vault Access",
+        "date":"September 13,1998",
+        "read":false,
+        "body":"Vault code format: ECHO+ the month and day of the test,digits only.\n\nYou already know the date."
+    }
+]

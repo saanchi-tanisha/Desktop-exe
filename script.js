@@ -94,3 +94,14 @@ document.addEventListener('DOMContentLoaded', () => {
   setupStartButton();
   startClock();
 });
+
+const dataCache={};
+
+async function loadData(name){
+  if(!dataCache[name]){
+    const res=await fetch(`data/${name}.json`);
+    if(!res.ok)throw new Error(`Could not load data/${name}.json`);
+    dataCache[name]=await res.json();
+  }
+  return dataCache[name];
+}
