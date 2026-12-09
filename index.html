@@ -1,36 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset ="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>DESKTOP.exe</title>
-        <link rel="stylesheet" href="https://unpkg.com/9.css">
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <div id="desktop">
-            <div id="icons"></div>
-            <div id="windows"></div>
-            </div>
-        </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DESKTOP.exe</title>
+  <link rel="stylesheet" href="https://unpkg.com/98.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-        <div id="start-menu" class="hidden">
-            <div id="start-banner">DESKTOP<b>.exe</b></div>
-            <div id="start-list"></div>
-        </div>
+  <div id="boot"><pre id="boot-text"></pre></div>
 
-        <div id="taskbar">
-            <button id="start-button"><b>START</b></button>
-            <div id="taskbar-apps"></div>
-            <div id="tray"><span id="clock"></span></div>
-        </div>
+  <div id="desktop">
+    <div id="icons"></div>
+    <div id="windows"></div>
+  </div>
 
-        <script src="script.js"></script>
-        <script src="windows.js"></script>
-    </body>
+  <div id="start-menu" class="hidden">
+    <div id="start-banner">DESKTOP<b>.exe</b></div>
+    <div id="start-list"></div>
+  </div>
+
+  <div id="taskbar">
+    <button id="start-button"><b>Start</b></button>
+    <div id="taskbar-apps"></div>
+    <div id="tray"><span id="clock"></span></div>
+  </div>
+  
+  <script src="script.js"></script>
+  <script src="state.js"></script>
+  <script src="effects.js"></script>
+  <script src="story.js"></script>
+  <script src="boot.js"></script>
+  <script src="windows.js"></script>
+  <script src="apps/explorer.js"></script>
+  <script src="apps/notepad.js"></script>
+  <script src="apps/terminal.js"></script>
+  <script src="apps/mail.js"></script>
+  <script src="apps/browser.js"></script>
+  <script src="apps/notes.js"></script>
+  <script src="apps/music.js"></script>
+
+</body>
 </html>
-
-<script src="apps/mail.js"></script>
-<script src="apps/browser.js"></script>
-<script src="apps/notes.js"></script>
-<script src="apps/music.js"></script>
