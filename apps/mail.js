@@ -25,6 +25,7 @@ registerApp('mail', {
         row.classList.add('open');
         row.classList.remove('unread');
         mail.read = true;
+        if (mail.setsFlag) setFlag(mail.setsFlag);
 
         viewEl.innerHTML = `
           <div class="mail-meta"></div>

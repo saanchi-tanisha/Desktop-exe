@@ -25,10 +25,10 @@ registerApp('terminal', {
 
     const root = await loadData('files');
 
-    let cwd = [];          // folder names from the root, e.g. ['Documents']
+    let cwd = [];          
     const history = [];
     let historyIndex = 0;
-    let isAdmin = false;   // story unlocks this later (Step 6)
+    
 
     // ---------- helpers ----------
     const print = (text = '', cls = '') => {
@@ -83,8 +83,11 @@ registerApp('terminal', {
 
         const target = findChild(currentFolder(), arg, 'folder');
         if (!target) return print('The system cannot find the path specified.', 'err');
+        if (target.locked && !hasFlag('unlocked:' + target.name)) {
+            return print('ACCESS DENIED. Open this folder from My Computer to enter the password.', 'err');
+        }
         cwd.push(target.name);
-      },
+    },
 
       read(arg) {
         const file = findChild(currentFolder(), arg, 'file');
@@ -114,7 +117,7 @@ registerApp('terminal', {
 
       whoami() {
         print('USER: UNKNOWN');
-        print(isAdmin ? 'ACCESS LEVEL: ADMINISTRATOR' : 'ACCESS LEVEL: RESTRICTED');
+        print(hasFlag('admin') ? 'ACCESS LEVEL: ADMINISTRATOR' : 'ACCESS LEVEL: RESTRICTED');
       },
 
       status() {
