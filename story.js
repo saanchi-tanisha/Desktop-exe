@@ -28,9 +28,11 @@ function revealEchoIcon() {
   if (document.getElementById('echo-icon')) return;
 
   const el = document.createElement('div');
-  el.className = 'desktop-icon';
+  el.className = 'desktop-icon echo-icon';
   el.id = 'echo-icon';
-  el.innerHTML = '<img src="assets/icons/file.png" alt=""><span>I_CAN_SEE_YOU.exe</span>';
+  el.setAttribute('role', 'button');
+  el.tabIndex = 0;
+  el.innerHTML = '<img src="assets/icons/terminal.png" alt=""><span>I_CAN_SEE_YOU.exe</span>';
 
   el.addEventListener('click', e => {
     e.stopPropagation();
@@ -38,13 +40,13 @@ function revealEchoIcon() {
     el.classList.add('selected');
   });
   el.addEventListener('dblclick', () => openApp('echo'));
+  el.addEventListener('keydown', e => { if (e.key === 'Enter') openApp('echo'); });
 
   document.getElementById('icons').appendChild(el);
 
   addDocument('Recycle Bin', 'YOU_SHOULD_NOT_BE_HERE.txt',
     'You opened the folder. ECHO has been waiting for you to find this.');
 }
-
 document.addEventListener('flagchange', e => {
   switch (e.detail) {
 
@@ -60,6 +62,11 @@ document.addEventListener('flagchange', e => {
     case 'read_transcript':
       notify('TRANSCRIPT FOUND: Listen to recording_04 in the Music Player.');
       break;
+
+    case 'read_access_log':
+        notify('ACCESS LOG: UNKNOWN has been logged in since 1998.');
+        break;
+    
 
     case 'unlocked:hidden':
       setFlag('admin');

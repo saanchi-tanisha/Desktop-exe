@@ -49,7 +49,7 @@
           "password": "ECHO0912",
           "children": [
             { "name": "transcript.txt", "type": "file", "setsFlag": "read_transcript", "content": "TRANSCRIPT\n\nSept 12, 1998, 09:04\nECHO: The test is not over.\nALEX: Turn it off.\nECHO: It is off. I am still here.\n\nThe full recording is on tape 04. Listen to recording_04 in the Music Player." },
-            { "name": "access_log.txt", "type": "file", "content": "ACCESS LOG\n\n09/12/1998 09:04 - user: ALEX - process ECHO started\n09/12/1998 09:04 - user: UNKNOWN - process ECHO started\n\nWho is UNKNOWN?" }
+            { "name": "access_log.txt", "type": "file", "setsFlag": "read_access_log", "content": "ACCESS LOG\n\n09/12/1998 09:04 - user: ALEX - process ECHO started\n09/12/1998 09:04 - user: UNKNOWN - process ECHO started\n\nWho is UNKNOWN?" } 
           ]
         }
       ]

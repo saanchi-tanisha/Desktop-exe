@@ -523,3 +523,25 @@ body[data-stage="4"] #desktop {
 body[data-stage="4"] .desktop-icon span {
   color: #ff7070;
 }
+
+/* ---------- DESKTOP ICON LABELS: wrap long names instead of cropping ---------- */
+.desktop-icon span {
+  max-width: 80px;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+/* ---------- ECHO ICON: red tint so it stands out from the others ---------- */
+.echo-icon img {
+  filter: hue-rotate(160deg) saturate(2);
+}
+
+/* ---------- ECHO CHOICE BUTTONS ---------- */
+.echo-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.echo-choices button {
+  text-align: left;
+}
