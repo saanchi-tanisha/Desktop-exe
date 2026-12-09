@@ -1,21 +1,13 @@
-// ============================================================
-// script.js: CORE
-// Desktop icons, Start menu, clock, and the app registry.
-// Apps register themselves with registerApp() from apps/*.js.
-// ============================================================
+const apps = {};          
+const openWindows = {};   
+let topZ = 10;            
+let focusedId = null;     
 
-// ---------- GLOBAL STATE (shared by all files) ----------
-const apps = {};          // id -> app definition
-const openWindows = {};   // id -> { el, body, taskBtn, minimized }
-let topZ = 10;            // z-index counter; the focused window goes on top
-let focusedId = null;     // id of the focused window
 
-// Apps call this to add themselves to the system
 function registerApp(id, definition) {
   apps[id] = { width: 520, height: 360, ...definition, id };
 }
 
-// ---------- SHORTCUTS (desktop icons AND Start menu entries) ----------
 const shortcuts = [
   { label: 'My Computer', icon: 'assets/icons/computer.png', app: 'explorer', options: { path: '' } },
   { label: 'Documents',   icon: 'assets/icons/folder.png',   app: 'explorer', options: { path: 'Documents' } },
@@ -35,21 +27,21 @@ function renderShortcuts() {
     el.className = 'desktop-icon';
     el.innerHTML = `<img src="${s.icon}" alt=""><span>${s.label}</span>`;
 
-    // Single click = select (Windows style)
+
     el.addEventListener('click', e => {
       e.stopPropagation();
       document.querySelectorAll('.desktop-icon').forEach(i => i.classList.remove('selected'));
       el.classList.add('selected');
     });
 
-    // Double click = open
+  
     el.addEventListener('dblclick', () => openApp(s.app, s.options));
 
     iconsBox.appendChild(el);
   });
 }
 
-// ---------- START MENU ----------
+
 function renderStartMenu() {
   const list = document.getElementById('start-list');
 
@@ -78,18 +70,15 @@ function setupStartButton() {
     menu.classList.toggle('hidden');
   });
 
-  // Clicking anywhere else closes the Start menu
   document.addEventListener('click', e => {
     if (!menu.contains(e.target) && e.target !== startBtn) hideStartMenu();
   });
 
-  // Clicking empty desktop deselects icons
   document.getElementById('desktop').addEventListener('click', () => {
     document.querySelectorAll('.desktop-icon').forEach(i => i.classList.remove('selected'));
   });
 }
 
-// ---------- CLOCK ----------
 function startClock() {
   const clock = document.getElementById('clock');
   const tick = () => {
@@ -99,7 +88,6 @@ function startClock() {
   setInterval(tick, 1000);
 }
 
-// ---------- INIT ----------
 document.addEventListener('DOMContentLoaded', () => {
   renderShortcuts();
   renderStartMenu();

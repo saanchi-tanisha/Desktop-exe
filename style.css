@@ -151,3 +151,33 @@ html,body{
     height:24px;
     image-rendering: pixelated;
 }
+
+#windows{
+    position:absolute;
+    inset:0;
+    pointer-events: none;
+}
+
+.window{
+    position:absolute;
+    pointer-events:auto;
+    display:flex;
+    flex-direction: column;
+    min-width: 200px;
+    min-height: 120px;
+}
+
+.window.maximized{
+    left:0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.window-body{
+    flex:1;
+    min-height:0;
+    display:flex;
+    flex-direction: column;
+    overflow:hidden;
+}
