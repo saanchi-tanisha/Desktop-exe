@@ -63,7 +63,7 @@ html,body{
     position: fixed;
     left:0;right:0;bottom:0;
     height:28px;
-    dsplay:flex;
+    display:flex;
     align-items:center;
     gap:4px;
     padding:2px 3px;
@@ -148,6 +148,6 @@ html,body{
 
 .start-item img{
     width:24px;
-    heigt:24px;
+    height:24px;
     image-rendering: pixelated;
 }
