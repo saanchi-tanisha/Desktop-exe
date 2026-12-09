@@ -1,0 +1,153 @@
+@font-face{
+    font-family:'VT323';
+    src: url('fonts/VT323-Regular.ttf')format('truetype');
+}
+
+* {box-sizing: border-box;}
+
+html,body{
+    margin:0;
+    height:100%;
+    overflow:hidden;
+    background:#008080;
+    user-select:none;
+}
+
+.hidden {display:none !important;}
+
+#desktop{
+    position:fixed;
+    top:0;left:0;right:0;
+    bottom:28px;
+    background:#008080 url('assets/wallpapers/normal.jpg')center/cover no-repeat ;
+    overflow:hidden;
+}
+
+#icons{
+    position:absolute;
+    top:8px;left:8px;
+    height:calc(100%-16px);
+    display:flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 6px;
+}
+
+.desktop-icon{
+    width:84px;
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+    gap:4px;
+    padding:4px 2px;
+    color:#fff;
+    text-align:center;
+    text-shadow: 1px 1px 0 #000;
+    cursor:default;
+}
+
+.desktop-icon img{
+    width:40px;
+    height:40px;
+    image-rendering: pixelated;
+}
+
+.desktop-icon span{padding: 1px 2px; line-height:1.2;}
+.desktop-icon.selected span{
+    background: #000080;
+    outline:1px dotted #ff0;
+}
+
+#taskbar {
+    position: fixed;
+    left:0;right:0;bottom:0;
+    height:28px;
+    dsplay:flex;
+    align-items:center;
+    gap:4px;
+    padding:2px 3px;
+    background:#c0c0c0;
+    border-top:1px solid #dfdfdf;
+    z-index: 10000;
+}
+#start-button{
+    font-weight:bold;
+    height:22px;
+    padding:0 10px;
+}
+
+#taskbar-apps{
+    flex:1;
+    display:flex;
+    gap:4px;
+    overflow:hidden;
+    min-width:0;
+}
+
+.taskbar-btn{
+    height:22-x;
+    max-width:170px;
+    min-width:0;
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+    text-align:left;
+}
+
+.taskbar-btn.active{
+    font-weight:bold;
+    box-shadow: inset -1px -1px#fff,inset 1px 1px #0a0a0a,
+    inset -2px -2px #dfdfdf,inset 2px 2px #808080;
+}
+
+#tray{
+    padding:2px 8px;
+    border:1px solid;
+    border-color: #808080 #fff #fff #808080;
+}
+
+#start-menu{
+    position:fixed;
+    left:0;
+    bottom:28px;
+    z-index:10001;
+    display: flex;
+    width:230px;
+    background: #c0c0c0;
+    border:2px solid;
+    border-color:#dfdfdf #000 #000 #dfdfdf;
+    box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff;
+}
+
+#start-banner{
+    width:28px;
+    background: linear-gradient(#000080,#1084d0);
+    color:#c0c0c0;
+    writing-mode:vertical-rl;
+    transform:rotate(180deg);
+    padding:8px 4px;
+    font-size:16px;
+    font-weight:bold;
+}
+
+#start-list{
+    flex:1;
+    display:flex;
+    flex-direction: column;
+    gap:2px;
+    padding:4px;
+}
+
+.start-item{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    text-align:left;
+}
+
+.start-item img{
+    width:24px;
+    heigt:24px;
+    image-rendering: pixelated;
+}
