@@ -1,0 +1,169 @@
+// ============================================================
+// apps/terminal.js: fake command-line shell
+// ============================================================
+
+registerApp('terminal', {
+  title: 'Terminal',
+  width: 560,
+  height: 340,
+
+  async render(body) {
+    body.innerHTML = `
+      <div class="term">
+        <div class="term-out"></div>
+        <div class="term-line">
+          <span class="term-prompt"></span>
+          <input class="term-input" type="text" spellcheck="false" autocomplete="off">
+        </div>
+      </div>`;
+
+    const out = body.querySelector('.term-out');
+    const input = body.querySelector('.term-input');
+    const promptEl = body.querySelector('.term-prompt');
+    body.querySelector('.term').addEventListener('click', () => input.focus());
+    input.focus();
+
+    const root = await loadData('files');
+
+    let cwd = [];          // folder names from the root, e.g. ['Documents']
+    const history = [];
+    let historyIndex = 0;
+    let isAdmin = false;   // story unlocks this later (Step 6)
+
+    // ---------- helpers ----------
+    const print = (text = '', cls = '') => {
+      const line = document.createElement('div');
+      line.className = cls;
+      line.textContent = text;
+      out.appendChild(line);
+      out.scrollTop = out.scrollHeight;
+    };
+
+    const currentFolder = () => {
+      let node = root;
+      cwd.forEach(name => {
+        node = node.children.find(c => c.name === name);
+      });
+      return node;
+    };
+
+    const findChild = (folder, name, type) =>
+      (folder.children || []).find(
+        c => c.name.toLowerCase() === name.toLowerCase() && (!type || c.type === type)
+      );
+
+    const showPrompt = () => {
+      promptEl.textContent = 'C:\\' + cwd.join('\\') + '>';
+    };
+
+    // ---------- commands ----------
+    const commands = {
+      help() {
+        print('Available commands:');
+        print('  help          show this list');
+        print('  ls            list files in this folder');
+        print('  cd NAME       enter a folder (cd .. goes up)');
+        print('  read NAME     open a file');
+        print('  search WORD   search every file for a word');
+        print('  whoami        show the current user');
+        print('  status        system status');
+        print('  clear         clear the screen');
+      },
+
+      ls() {
+        currentFolder().children.forEach(c => {
+          print((c.type === 'folder' ? '<DIR>  ' : '       ') + c.name);
+        });
+      },
+
+      cd(arg) {
+        if (!arg) return print('C:\\' + cwd.join('\\'));
+        if (arg === '..') { cwd.pop(); return; }
+        if (arg === '\\' || arg === '/') { cwd = []; return; }
+
+        const target = findChild(currentFolder(), arg, 'folder');
+        if (!target) return print('The system cannot find the path specified.', 'err');
+        cwd.push(target.name);
+      },
+
+      read(arg) {
+        const file = findChild(currentFolder(), arg, 'file');
+        if (!file) return print('File not found: ' + arg, 'err');
+        file.content.split('\n').forEach(line => print(line));
+      },
+
+      search(arg) {
+        if (!arg) return print('Usage: search WORD', 'err');
+        const word = arg.toLowerCase();
+        let hits = 0;
+
+        const walk = (node, path) => {
+          (node.children || []).forEach(c => {
+            const p = path + '\\' + c.name;
+            if (c.type === 'folder') {
+              walk(c, p);
+            } else if ((c.content || '').toLowerCase().includes(word)) {
+              print(p);
+              hits++;
+            }
+          });
+        };
+        walk(root, 'C:');
+        print(hits ? `${hits} match(es) found.` : 'No matches.');
+      },
+
+      whoami() {
+        print('USER: UNKNOWN');
+        print(isAdmin ? 'ACCESS LEVEL: ADMINISTRATOR' : 'ACCESS LEVEL: RESTRICTED');
+      },
+
+      status() {
+        print('SYSTEM STATUS: NOMINAL');
+      },
+
+      clear() {
+        out.innerHTML = '';
+      }
+    };
+
+    // ---------- run a line ----------
+    const run = line => {
+      print(promptEl.textContent + line);
+
+      const [cmdRaw, ...rest] = line.trim().split(/\s+/);
+      if (!cmdRaw) return;
+
+      const cmd = cmdRaw.toLowerCase();
+      const arg = rest.join(' ');
+
+      if (commands[cmd]) commands[cmd](arg);
+      else print(`'${cmdRaw}' is not recognized as a command.`, 'err');
+
+      showPrompt();
+    };
+
+    // ---------- keyboard ----------
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        const line = input.value;
+        if (line.trim()) history.push(line);
+        historyIndex = history.length;
+        input.value = '';
+        run(line);
+      } else if (e.key === 'ArrowUp' && history.length) {
+        e.preventDefault();
+        historyIndex = Math.max(0, historyIndex - 1);
+        input.value = history[historyIndex];
+      } else if (e.key === 'ArrowDown') {
+        historyIndex = Math.min(history.length, historyIndex + 1);
+        input.value = history[historyIndex] || '';
+      }
+    });
+
+    // ---------- welcome ----------
+    print('DESKTOP.exe COMMAND SHELL');
+    print("Type 'help' for a list of commands.");
+    print('');
+    showPrompt();
+  }
+});
