@@ -77,16 +77,20 @@ Most of the work was in the details. Here are some problems I ran into:
 ## Screenshots
 
 ![Desktop](https://github.com/user-attachments/assets/d9d2216b-7c51-4b4f-b348-adbce05d6558)
+
 ![Mail, where crucial details are stored](https://github.com/user-attachments/assets/c7f950b5-5336-416c-ac01-7a06796d01be)
+
 ![Password prompt](https://github.com/user-attachments/assets/03503a30-fa98-4b13-ab7a-1040022a7b92)
+
 ![Corrupted desktop](https://github.com/user-attachments/assets/638e3d11-6748-4343-ba75-31a714229fcf)
+
 ![ECHO's questions](https://github.com/user-attachments/assets/db89cac8-cb06-4f2d-8507-8abde940fb16)
+
 ![Recording](https://github.com/user-attachments/assets/df123d76-99e5-477b-a118-3135b1747553)
+
 ![Browser link](https://github.com/user-attachments/assets/7c7773d5-f140-42b4-b7ca-522f48473a0d)
 
 ## AI disclosure
-
-[Be honest and specific. For example:]
 
 I used AI to help debug some of the JavaScript and CSS, and to help plan the story structure. I wrote the emails, documents, the recording script, and the final choices myself. I tested every part of the game by hand and fixed the bugs I found while playing.
 
