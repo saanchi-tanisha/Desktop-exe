@@ -1,7 +1,3 @@
-// ============================================================
-// boot.js: boot sequence, endings, end cards, and shutdown
-// ============================================================
-
 const BOOT_BASE = [
   'DESKTOP.exe',
   '',
@@ -18,7 +14,6 @@ function getLoopCount() {
   return [1, 2, 3].filter(n => hasFlag('loop_' + n)).length;
 }
 
-// The boot text depends on how the last session ended
 function bootLines() {
   const name = localStorage.getItem(NAME_KEY) || 'USER';
   const loops = getLoopCount();
@@ -50,8 +45,6 @@ function bootLines() {
   return lines;
 }
 
-// Recreate the files endings produce. Runs on every boot.
-// addDocument skips files that already exist, so this is safe to repeat.
 async function applyEndingFiles() {
   if (hasFlag('ending_escape')) {
     await addDocument('Recycle Bin', 'ECHO_copy.sys',
@@ -79,8 +72,8 @@ function runBoot() {
   const text = document.getElementById('boot-text');
   const lines = bootLines();
 
-  let started = false;   // true after the first click or key
-  let typed = false;     // true when every line has been typed
+  let started = false;   
+  let typed = false;     
   let i = 0;
 
   text.textContent = 'DESKTOP.exe\n\nPress any key or click to start...';
@@ -95,7 +88,6 @@ function runBoot() {
     }
   };
 
-  // First interaction: browsers only allow sound after a user action
   const start = () => {
     started = true;
     text.textContent = '';
@@ -103,7 +95,6 @@ function runBoot() {
     typeNext();
   };
 
-  // Second interaction, after the text has finished: enter the desktop
   const finish = () => {
     screen.classList.add('hidden');
     screen.removeEventListener('click', onInteract);
@@ -120,7 +111,6 @@ function runBoot() {
   document.addEventListener('keydown', onInteract);
 }
 
-// Plain shutdown screen (kept as a fallback)
 function shutDown() {
   saveGame();
   document.body.innerHTML = `
@@ -193,7 +183,7 @@ function showEndCard(key) {
     `Clues recovered: ${countClues()}/${CLUE_FLAGS.length}\n` +
     `Predictions matched: ${echoHits()}/${ECHO_LEN}`;
 
-  // Wait before enabling the click, so the click that caused the ending can't restart the game
+
   setTimeout(() => {
     document.body.addEventListener('click', () => location.reload());
   }, 2000);

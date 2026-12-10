@@ -1,8 +1,3 @@
-// ============================================================
-// apps/echo.js: I_CAN_SEE_YOU.exe, the final chapter
-// ============================================================
-
-// The 10 clues the player can find. The archive ending needs all of them.
 const CLUE_FLAGS = [
   'read_test_email', 'read_last_message', 'read_vault_format', 'read_archive_email',
   'read_recording_email', 'read_warning_email', 'read_echo_email',
@@ -72,7 +67,6 @@ registerApp('echo', {
   update(body) { renderEcho(body); }
 });
 
-// Small text prompt for the successor name and the final entry
 function askText(title, label, onSubmit, onCancel, maxLen = 16) {
   const overlay = document.createElement('div');
   overlay.className = 'modal-overlay';

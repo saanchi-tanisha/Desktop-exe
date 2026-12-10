@@ -1,7 +1,3 @@
-// ============================================================
-// apps/notepad.js: text viewer, and image viewer for photos
-// ============================================================
-
 function showNotepad(body, options = {}) {
   if (options.image) {
     body.innerHTML = `
@@ -11,7 +7,6 @@ function showNotepad(body, options = {}) {
       </div>`;
     body.querySelector('.np-caption').textContent = options.content || '';
 
-    // If the photo file is missing, show a message instead of a broken image
     body.querySelector('img').addEventListener('error', () => {
       body.querySelector('.np-image').innerHTML =
         `<p class="np-caption">Missing image: ${options.image}</p>

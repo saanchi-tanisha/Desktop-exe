@@ -95,3 +95,5 @@ document.addEventListener('flagchange', e => {
 document.addEventListener('DOMContentLoaded', () => {
   if (hasFlag('echo_revealed')) revealEchoIcon();
 });
+
+

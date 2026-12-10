@@ -22,7 +22,7 @@ registerApp('terminal', {
     body.querySelector('.term').addEventListener('click', () => input.focus());
     input.focus();
 
-    let cwd = [];          // folder names from the root, e.g. ['Documents']
+    let cwd = [];         
     const history = [];
     let historyIndex = 0;
 
@@ -137,7 +137,6 @@ registerApp('terminal', {
       }
     };
 
-    // ---------- run a line ----------
     const run = line => {
       print(promptEl.textContent + line);
 

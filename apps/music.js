@@ -1,7 +1,3 @@
-// ============================================================
-// apps/music.js: audio player for story recordings
-// ============================================================
-
 registerApp('music', {
   title: 'Music Player',
   width: 360,
@@ -20,7 +16,7 @@ registerApp('music', {
 
     const status = body.querySelector('.mu-status');
     const audio = new Audio('sounds/recording_04.mp3');
-    body.audio = audio;   // stored so onClose can stop it
+    body.audio = audio;   
 
     audio.addEventListener('error', () => {
       status.textContent = 'Missing file: sounds/recording_04.mp3';

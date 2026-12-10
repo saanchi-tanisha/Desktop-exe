@@ -1,7 +1,3 @@
-// ============================================================
-// windows.js: WINDOW MANAGER + PASSWORD DIALOG
-// ============================================================
-
 function openApp(appId, options = {}) {
   const app = apps[appId];
   if (!app) {
@@ -9,7 +5,6 @@ function openApp(appId, options = {}) {
     return;
   }
 
-  // Already open? Refresh its content if the app supports it, then bring it forward.
   if (openWindows[appId]) {
     if (app.update) app.update(openWindows[appId].body, options);
     restoreWindow(appId);
@@ -52,7 +47,6 @@ function openApp(appId, options = {}) {
   win.querySelector('[data-action="max"]').addEventListener('click', () => toggleMaximize(appId));
   win.querySelector('[data-action="close"]').addEventListener('click', () => closeWindow(appId));
 
-  // Clicking anywhere on the window focuses it; dragging the title bar moves it
   win.addEventListener('mousedown', () => focusWindow(appId));
   makeDraggable(win, win.querySelector('.title-bar'));
 
@@ -60,8 +54,6 @@ function openApp(appId, options = {}) {
   app.render(body, options);
   focusWindow(appId);
 }
-
-// ---------- FOCUS & Z-ORDER ----------
 function focusWindow(appId) {
   const w = openWindows[appId];
   if (!w || w.minimized) return;
@@ -102,14 +94,13 @@ function toggleMaximize(appId) {
 function closeWindow(appId) {
   const w = openWindows[appId];
   if (!w) return;
-  if (apps[appId].onClose) apps[appId].onClose(w.body);   // let the app clean up
+  if (apps[appId].onClose) apps[appId].onClose(w.body);  
   w.el.remove();
   w.taskBtn.remove();
   delete openWindows[appId];
   if (focusedId === appId) focusedId = null;
 }
 
-// Taskbar click: restore if minimized, minimize if already focused, else focus
 function taskbarClick(appId) {
   const w = openWindows[appId];
   if (!w) return;
@@ -125,13 +116,13 @@ function makeDraggable(win, handle) {
   let offsetY = 0;
 
   handle.addEventListener('mousedown', e => {
-    if (e.target.closest('button')) return;          // don't drag when clicking a control
+    if (e.target.closest('button')) return;          
     if (win.classList.contains('maximized')) return;
     dragging = true;
     const rect = win.getBoundingClientRect();
     offsetX = e.clientX - rect.left;
     offsetY = e.clientY - rect.top;
-    e.preventDefault();                              // stops text selection while dragging
+    e.preventDefault();                             
   });
 
   document.addEventListener('mousemove', e => {

@@ -10,7 +10,6 @@ function buildStack(root, pathStr) {
   return stack;
 }
 
-// One icon-and-label item in the file list
 function makeItem(item, onOpen) {
   const el = document.createElement('div');
   el.className = 'ex-item';
