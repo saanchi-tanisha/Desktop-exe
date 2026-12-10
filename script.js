@@ -111,7 +111,7 @@ function startClock() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  loadGame();                 // restore saved progress first
+  loadGame();                 
   renderShortcuts();
   renderStartMenu();
   setupStartButton();

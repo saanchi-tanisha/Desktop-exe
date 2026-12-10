@@ -1,7 +1,3 @@
-// ============================================================
-// effects.js: sound, notifications, glitches, corruption stages
-// ============================================================
-
 function playSound(name) {
   const audio = new Audio(`sounds/${name}.mp3`);
   audio.volume = 0.5;
@@ -18,7 +14,7 @@ function notify(message) {
     document.body.appendChild(stack);
   }
 
-  // Keep at most 4 toasts so they never cover the whole screen
+  // Toast stacks so no overlaps exist
   while (stack.children.length >= 4) {
     stack.firstElementChild.remove();
   }

@@ -1,8 +1,3 @@
-// ============================================================
-// apps/explorer.js: FILE EXPLORER ("My Computer")
-// ============================================================
-
-// Turns a path like "Documents" into a stack of folder objects
 function buildStack(root, pathStr) {
   const stack = [root];
   pathStr.split('/').filter(Boolean).forEach(name => {

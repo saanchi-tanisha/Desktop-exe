@@ -132,10 +132,6 @@ function shutDown() {
   }, 500);
 }
 
-// ============================================================
-// END CARDS: the congratulations page shown after an ending
-// ============================================================
-
 const END_CARDS = {
   escape: {
     title: 'CONGRATULATIONS',
@@ -202,10 +198,6 @@ function showEndCard(key) {
     document.body.addEventListener('click', () => location.reload());
   }, 2000);
 }
-
-// ============================================================
-// STARTUP: runs the boot sequence, and shows any error on screen
-// ============================================================
 
 function startBoot() {
   try {

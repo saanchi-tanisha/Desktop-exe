@@ -234,7 +234,6 @@ function renderEcho(body) {
       setTimeout(() => showEndCard('archive'), 20000);
     };
 
-    // Build the options that are available right now
     const options = [
       { label: 'THE ESCAPE: Shut the machine down. ECHO stays in the archive.', run: doEscape },
       { label: 'THE SUCCESSOR: Become the next owner. Enter your name.', run: doSuccessor }

@@ -1,20 +1,14 @@
-// ============================================================
-// story.js: ALL story events live here
-// ============================================================
-
-// Stage only moves forward. Reading an old email later can't undo a stage.
 function advanceStage(n) {
   if (gameState.stage < n) setStage(n);
 }
 
-// The vault opens only after BOTH the admin unlock AND the recording
+// The vault opens only after BOTH the admin unlock AND the recording are opened
 function checkVault() {
   if (hasFlag('admin') && hasFlag('heard_recording') && !hasFlag('vault_open')) {
     setFlag('vault_open');
   }
 }
 
-// Adds a file to a top-level folder on the fake hard drive
 async function addDocument(folderName, fileName, content) {
   const root = await loadData('files');
   const folder = root.children.find(c => c.name === folderName);
@@ -98,7 +92,6 @@ document.addEventListener('flagchange', e => {
   }
 });
 
-// On reload, put back anything the story already unlocked
 document.addEventListener('DOMContentLoaded', () => {
   if (hasFlag('echo_revealed')) revealEchoIcon();
 });
