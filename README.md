@@ -6,7 +6,7 @@ A mystery game inside a fake 1998 computer. Turn it on, click around, and find o
 
 ## What is it?
 
-You find an old computer in an abandoned house. It still has files, emails, a terminal, a browser, and a music player. Some of it looks normal. Some of it doesn't. The more you dig, the more it seems like the computer knows you're there.
+You find an old computer in an abandoned house. It still has files, emails, a terminal, a browser, and a music player. Some of it looks normal. Some of it doesn't. The more you dig, the more it seems like the computer knows you're there.....
 
 ## Why I made it
 
