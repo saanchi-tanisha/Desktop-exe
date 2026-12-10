@@ -76,23 +76,14 @@ Most of the work was in the details. Here are some problems I ran into:
 
 ## Screenshots
 
-![Desktop](<img width="1911" height="917" alt="Screenshot 2026-12-10 122120" src="https://github.com/user-attachments/assets/d9d2216b-7c51-4b4f-b348-adbce05d6558" />
-)
-![Mail, where crucial details are stored]<img width="1913" height="920" alt="Screenshot 2026-12-10 122157" src="https://github.com/user-attachments/assets/c7f950b5-5336-416c-ac01-7a06796d01be" />
-<img width="1917" height="907" alt="Screenshot 2026-12-10 122322" src="https://github.com/user-attachments/assets/972c9761-33ed-4d19-b656-a1df37db1e55" />
+![Desktop](https://github.com/user-attachments/assets/d9d2216b-7c51-4b4f-b348-adbce05d6558)
+![Mail, where crucial details are stored](https://github.com/user-attachments/assets/c7f950b5-5336-416c-ac01-7a06796d01be)
+![Password prompt](https://github.com/user-attachments/assets/03503a30-fa98-4b13-ab7a-1040022a7b92)
+![Corrupted desktop](https://github.com/user-attachments/assets/638e3d11-6748-4343-ba75-31a714229fcf)
+![ECHO's questions](https://github.com/user-attachments/assets/db89cac8-cb06-4f2d-8507-8abde940fb16)
+![Recording](https://github.com/user-attachments/assets/df123d76-99e5-477b-a118-3135b1747553)
+![Browser link](https://github.com/user-attachments/assets/7c7773d5-f140-42b4-b7ca-522f48473a0d)
 
-![Password prompt](<img width="1915" height="915" alt="Screenshot 2026-12-10 122304" src="https://github.com/user-attachments/assets/03503a30-fa98-4b13-ab7a-1040022a7b92" />
-)
-![Corrupted desktop](<img width="1917" height="907" alt="Screenshot 2026-12-10 122322" src="https://github.com/user-attachments/assets/638e3d11-6748-4343-ba75-31a714229fcf" />
-)
-![ECHO's questions](<img width="1902" height="905" alt="Screenshot 2026-12-10 122616" src="https://github.com/user-attachments/assets/db89cac8-cb06-4f2d-8507-8abde940fb16" />
-)
-
-![Recording](<img width="1917" height="910" alt="Screenshot 2026-12-10 122533" src="https://github.com/user-attachments/assets/df123d76-99e5-477b-a118-3135b1747553" />
-)
-
-![Browser link](<img width="1907" height="918" alt="Screenshot 2026-12-10 122603" src="https://github.com/user-attachments/assets/7c7773d5-f140-42b4-b7ca-522f48473a0d" />
-)
 ## AI disclosure
 
 [Be honest and specific. For example:]
